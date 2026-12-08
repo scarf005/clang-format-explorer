@@ -6,10 +6,11 @@ quickly experiment between different [clang-format](https://clang.llvm.org/docs/
 
 ## Usage
 
-requires [Deno 2.x](https://deno.land/).
+requires [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/).
 
 ```sh
-deno task dev
+pnpm install
+pnpm dev
 ```
 
 ## License

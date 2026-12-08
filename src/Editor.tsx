@@ -33,21 +33,13 @@ interface OutputDisplayProps {
 export const OutputDisplay = forwardRef<HTMLDivElement, OutputDisplayProps>(
   ({ value, loading, onScroll }, ref) => {
     return (
-      <div
-        ref={ref}
-        onScroll={onScroll}
-        class="relative w-full h-full overflow-auto bg-gray-50"
-      >
+      <div ref={ref} onScroll={onScroll} class="relative w-full h-full overflow-auto bg-gray-50">
         {loading && (
           <div class="absolute inset-0 flex items-center justify-center bg-white/80 z-10">
-            <span class="text-black font-bold animate-pulse">
-              FORMATTING...
-            </span>
+            <span class="text-black font-bold animate-pulse">FORMATTING...</span>
           </div>
         )}
-        <pre class="p-4 text-sm leading-relaxed font-mono whitespace-pre text-black">
-        {value}
-        </pre>
+        <pre class="p-4 text-sm leading-relaxed font-mono whitespace-pre text-black">{value}</pre>
       </div>
     )
   },
