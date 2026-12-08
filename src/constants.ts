@@ -8,10 +8,10 @@ export const CPP_STYLES = [
   "GNU",
 ] as const
 
-export type ClangStyle = typeof CPP_STYLES[number]
+export type ClangStyle = (typeof CPP_STYLES)[number]
 
 export const TEMPLATES = {
-  "Empty": "",
+  Empty: "",
   "Hello World": `#include <iostream>
 int main() {
 std::cout << "Hello, World!" << std::endl;
