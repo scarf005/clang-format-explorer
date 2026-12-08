@@ -1,5 +1,6 @@
-// deno-lint-ignore no-explicit-any
-let wasmModule: any = null
+type ClangFormat = typeof import("@wasm-fmt/clang-format/vite")
+
+let wasmModule: ClangFormat | null = null
 let initPromise: Promise<void> | null = null
 
 function ensureLoaded() {
@@ -9,10 +10,9 @@ function ensureLoaded() {
   if (initPromise) return initPromise
 
   initPromise = (async () => {
-    const mod = await import("https://esm.sh/jsr/@fmt/clang-format")
+    const mod = await import("@wasm-fmt/clang-format/vite")
 
     // Initialize the WASM
-    // (Note: in ESM.sh, the default export is the 'init' function)
     await mod.default()
 
     wasmModule = mod
@@ -21,14 +21,11 @@ function ensureLoaded() {
   return initPromise
 }
 
-export const formatCode = async (
-  code: string,
-  config: string,
-): Promise<string> => {
+export const formatCode = async (code: string, config: string): Promise<string> => {
   try {
     await ensureLoaded()
 
-    return wasmModule.format(code, "main.cpp", config)
+    return wasmModule!.format(code, "main.cpp", config)
   } catch (error) {
     console.error("Formatting failed:", error)
     return code
